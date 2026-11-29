@@ -1,6 +1,25 @@
 # Neural component status
 
-Updated 2026-11-16. Observation and software verification only.
+Updated 2026-11-29. Observation and software verification only.
+
+## Held-out rate benchmark
+
+`nn/fixtures/rate-benchmark-v1` is a committed 32-flight analytic fixture with a
+predeclared whole-flight split. `python -m nn rate-train` reads train and
+validation only. The frozen 1,990-parameter Keras model (ridge map plus a
+56→24→16→3 ReLU residual) was then scored once on 3,104 test windows.
+Pooled MAE is 0.016999 rad/s versus 0.018503 for ridge and 0.072647 for
+persistence. Square, chirp, and gentle beat ridge by more than 2%. Random is a
+tie (0.75%). Details, the rejected validation candidates, and the reproduce
+command are in [RATE_BENCHMARK.md](RATE_BENCHMARK.md).
+
+On this host, `KERAS_BACKEND=torch python -m unittest discover -s nn/tests -v`
+passed 47 tests and skipped 1 in about 10 seconds. The skip is the optional
+saved-IDSIA regression; those weights are not in the checkout. The held-out
+metrics matched on Torch 2.15.0 CPU and CUDA builds. Separately,
+`python3 scripts/check.py --gamepad` passed on this host with Rust 1.98.1 and
+still reports the documented noisy-image limitation. This work did not retrain
+IDSIA and did not execute hls4ml or an FPGA.
 
 ## Consolidated locally
 

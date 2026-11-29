@@ -20,10 +20,12 @@ current state and a causally available intended route. An actual trained
 synthetic fixture model exercises that path end to end.
 
 The ground station shows intended route and NN-predicted motion separately;
-neural output is not an autonomous route planner or flight command. Real-flight
-trajectory training, physical sensors/vehicle transport, hls4ml conversion,
-FPGA synthesis and onboard validation remain pending. The later hardware gates
-below still apply.
+neural output is not an autonomous route planner or flight command. A committed
+synthetic rate benchmark (`nn/RATE_BENCHMARK.md`) compares a 1,990-parameter
+Keras model with persistence and ridge on held-out flights. That is a software
+fixture, not an IDSIA or airframe result. Real-flight trajectory training,
+physical sensors/vehicle transport, hls4ml conversion, FPGA synthesis and
+onboard validation remain pending. The later hardware gates below still apply.
 
 Current planning allowances, excluding the FPGA and before tax/shipping: CAD 350–605 for manual flight plus onboard camera/FPGA integration hardware, or CAD 235–415 with a suitable radio set and charger borrowed. Range sensing for assisted hover adds CAD 20–40. These assume an existing laptop, PS4 controller, printer access, and basic tools; exact compatibility and the user's spending cap remain unresolved. See SCOPE.md for caveats and itemized costs. Purchases are staged; no hardware purchases are authorized by this plan.
 
