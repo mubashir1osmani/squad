@@ -25,6 +25,30 @@ Status: the first IDSIA real-flight model has been trained and evaluated, with f
 
 A subsequent [whole-recording development comparison](IMPROVEMENTS.md) retrains on mixed manoeuvres and compares a revised residual NN with the original variant and stronger baselines. Revised pooled MAE is 14.2% below persistence, with most gains in square manoeuvres; random-flight MAE remains slightly worse. These are exposed-data development scores, requiring fresh flights for a final claim. No new datasets were downloaded.
 
+## Held-out synthetic benchmark
+
+The reproducible comparison is [RATE_BENCHMARK.md](RATE_BENCHMARK.md). It uses a committed 32-flight fixture, a whole-flight train/validation/test split, and a 1,990-parameter Keras residual model (frozen ridge map plus a 56→24→16→3 ReLU head). The test flights are not read during training. On 3,104 held-out windows at 50 ms, pooled MAE is 0.016999 rad/s for the network, 0.018503 for ridge, and 0.072647 for persistence. That is 8.1% below ridge and 76.6% below persistence. Square, chirp, and gentle beat ridge by more than the predeclared 2% margin. **Random does not** (0.75% MAE, a tie). This fixture is not the IDSIA result above.
+
+| Manoeuvre | Persistence MAE / RMSE | Ridge MAE / RMSE | Network MAE / RMSE |
+| --- | ---: | ---: | ---: |
+| Pooled | 0.072647 / 0.106807 | 0.018503 / 0.024937 | **0.016999 / 0.023131** |
+| Square | 0.094270 / 0.137429 | 0.023580 / 0.032794 | 0.021137 / 0.030227 |
+| Chirp | 0.117708 / 0.145727 | 0.017885 / 0.022534 | 0.015340 / 0.019279 |
+| Random | 0.041513 / 0.057309 | 0.018228 / 0.024038 | 0.018092 / 0.023848 |
+| Gentle | 0.037099 / 0.047150 | 0.014319 / 0.018064 | 0.013427 / 0.016913 |
+
+```sh
+python -m nn rate-train \
+  --dataset nn/fixtures/rate-benchmark-v1/dataset.json \
+  --config nn/configs/rate-benchmark-v1.json \
+  --output nn/models/rate-benchmark-v1
+python -m nn rate-evaluate \
+  --dataset nn/fixtures/rate-benchmark-v1/dataset.json \
+  --model nn/models/rate-benchmark-v1 \
+  --output nn/results/rate-benchmark-v1-test.json \
+  --acknowledge-test
+```
+
 ## Run it
 
 From the project root, use Python 3.10+ with NumPy and pandas; h5py reads native IDSIA numeric blocks. Dependency versions used for training are saved in its `model.json`.
@@ -68,7 +92,7 @@ python -m nn evaluate --dataset nn/data/fixture-demo/dataset.json \
   --output nn/results/fixture-demo-test.json
 ```
 
-Once exposed, that test set must not guide model tuning. Use new held-out flights for a later model-selection cycle. Generated data/models/results are kept locally under `nn/` and ignored by Git.
+Once exposed, that test set must not guide model tuning. Use new held-out flights for a later model-selection cycle. Generated models and reports under `nn/models` and `nn/results` are ignored by Git. The rate-benchmark fixture is the exception and is committed under `nn/fixtures/`.
 
 ## First task
 

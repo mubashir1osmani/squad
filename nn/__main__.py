@@ -79,6 +79,19 @@ def main(argv=None):
     demo.add_argument("--output", type=Path, required=True)
     demo.add_argument("--samples", type=int, default=600)
     demo.add_argument("--epochs", type=int, default=12)
+    rate_train = commands.add_parser(
+        "rate-train",
+        help="Train the synthetic rate benchmark without reading the held-out flights",
+    )
+    for name in ("dataset", "config", "output"):
+        rate_train.add_argument(f"--{name}", type=Path, required=True)
+    rate_evaluate = commands.add_parser(
+        "rate-evaluate",
+        help="Score the frozen synthetic rate model on its held-out flights",
+    )
+    for name in ("dataset", "model", "output"):
+        rate_evaluate.add_argument(f"--{name}", type=Path, required=True)
+    rate_evaluate.add_argument("--acknowledge-test", action="store_true")
     args = p.parse_args(argv)
     try:
         if args.command == "fixture":
@@ -123,6 +136,12 @@ def main(argv=None):
         elif args.command == "groundstation-demo":
             from .groundstation_demo import run
             result = run(args.output, args.samples, args.epochs)
+        elif args.command == "rate-train":
+            from .rate_benchmark import train
+            result = train(args.dataset, args.output, args.config)
+        elif args.command == "rate-evaluate":
+            from .rate_benchmark import evaluate
+            result = evaluate(args.dataset, args.model, args.output, args.acknowledge_test)
         elif args.command.startswith("forecast-"):
             from . import forecast
             if args.command == "forecast-train":
