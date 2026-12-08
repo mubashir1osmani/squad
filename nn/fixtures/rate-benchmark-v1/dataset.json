@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "name": "rate-benchmark-v1",
+  "warning": "Analytic multi-manoeuvre fixture. NOT PX4, NOT IDSIA, and NOT a flight of this aircraft.",
+  "generator": {
+    "module": "nn.synthetic_rates",
+    "seed": 20261129,
+    "samples_per_flight": 400,
+    "flights_per_manoeuvre": 8,
+    "manoeuvres": [
+      "square",
+      "chirp",
+      "random",
+      "gentle"
+    ],
+    "split_rule": "Indices 0-3 train, 4-5 validation, 6-7 test, applied independently to each manoeuvre. Assigned before model scoring."
+  },
+  "contract": {
+    "body_frame": "FRD",
+    "gyro_units": "rad/s",
+    "motor_order": [
+      "front_left",
+      "front_right",
+      "rear_right",
+      "rear_left"
+    ],
+    "actuator_kind": "normalized_output"
+  },
+  "flights": [
+    {
+      "id": "square_00",
+      "path": "square_00.csv",
+      "group_id": "square_00",
+      "split": "train",
+      "manoeuvre": "square",
+      "source_kind": "software_fixture",
+      "sha256": "d67b5ff6e8a69af8c2f0035488c7fcbd0dd3085319165b3f3038ff35df01df33"
+    },
+    {
+      "id": "square_01",
+      "path": "square_01.csv",
+      "group_id": "square_01",
+      "split": "train",
+      "manoeuvre": "square",
+      "source_kind": "software_fixture",
+      "sha256": "96df3259a347ef543654000322a6e7cb8c402841862a2f43c2cdfe4545a70871"
+    },
+    {
+      "id": "square_02",
+      "path": "square_02.csv",
+      "group_id": "square_02",
+      "split": "train",
+      "manoeuvre": "square",
+      "source_kind": "software_fixture",
+      "sha256": "f703f2252dee9d529ebcf1a32dd1f7510aab655cec8cc7255ddfc08283f8de70"
+    },
+    {
+      "id": "square_03",
+      "path": "square_03.csv",
+      "group_id": "square_03",
+      "split": "train",
+      "manoeuvre": "square",
+      "source_kind": "software_fixture",
+      "sha256": "6d9f722c059bb0175e931210b12c924a03b4a27df67113c0fb54ebcefe3f060a"
+    },
+    {
+      "id": "square_04",
+      "path": "square_04.csv",
+      "group_id": "square_04",
+      "split": "validation",
+      "manoeuvre": "square",
+      "source_kind": "software_fixture",
+      "sha256": "420577360ee41645275716c2357e511e99c0aaf7c1d44dfe271f264337fbb541"
+    },
+    {
+      "id": "square_05",
+      "path": "square_05.csv",
+      "group_id": "square_05",
+      "split": "validation",
+      "manoeuvre": "square",
+      "source_kind": "software_fixture",
+      "sha256": "3e925df8696bb68e5d6bfbd138823beb1491662b15736b292ce620cb32c6d316"
+    },
+    {
+      "id": "square_06",
+      "path": "square_06.csv",
+      "group_id": "square_06",
+      "split": "test",
+      "manoeuvre": "square",
+      "source_kind": "software_fixture",
+      "sha256": "6da30edd79e01a9bbafa44efc49ff60d843ec37b69869f9b5946a6a2721d09e3"
+    },
+    {
+      "id": "square_07",
+      "path": "square_07.csv",
+      "group_id": "square_07",
+      "split": "test",
+      "manoeuvre": "square",
+      "source_kind": "software_fixture",
+      "sha256": "ffda156cc3aee4e63fad1589809e7fbf31f088f22792dbfa6f2c484013bc3952"
+    },
+    {
+      "id": "chirp_00",
+      "path": "chirp_00.csv",
+      "group_id": "chirp_00",
+      "split": "train",
+      "manoeuvre": "chirp",
+      "source_kind": "software_fixture",
+      "sha256": "c4b12bc126aa0aafa3ab1fa6c560c3fbdc44c1f8da7be4bc4273d9901aaa56e8"
+    },
+    {
+      "id": "chirp_01",
+      "path": "chirp_01.csv",
+      "group_id": "chirp_01",
+      "split": "train",
+      "manoeuvre": "chirp",
+      "source_kind": "software_fixture",
+      "sha256": "9dce775216f7e3c73230ff680adfe3847210458f72f76fe823d0521a0e54d102"
+    },
+    {
+      "id": "chirp_02",
+      "path": "chirp_02.csv",
+      "group_id": "chirp_02",
+      "split": "train",
+      "manoeuvre": "chirp",
+      "source_kind": "software_fixture",
+      "sha256": "e633709fe59eb14e311835459f38721b51d18f2f117c0e1275e9e963ac4c8584"
+    },
+    {
+      "id": "chirp_03",
+      "path": "chirp_03.csv",
+      "group_id": "chirp_03",
+      "split": "train",
+      "manoeuvre": "chirp",
+      "source_kind": "software_fixture",
+      "sha256": "2afa9ee1c6e440ea478a3afea24726a3a979cafd811557486ec27ae4edf5a760"
+    },
+    {
+      "id": "chirp_04",
+      "path": "chirp_04.csv",
+      "group_id": "chirp_04",
+      "split": "validation",
+      "manoeuvre": "chirp",
+      "source_kind": "software_fixture",
+      "sha256": "49838714240b4755699672109ef3a7aa43f6545d913a5b4992228cda40134362"
+    },
+    {
+      "id": "chirp_05",
+      "path": "chirp_05.csv",
+      "group_id": "chirp_05",
+      "split": "validation",
+      "manoeuvre": "chirp",
+      "source_kind": "software_fixture",
+      "sha256": "101909dbb41952f431ee1c8923d6688c0d3fb42e3a1301293cd2d16afe12d614"
+    },
+    {
+      "id": "chirp_06",
+      "path": "chirp_06.csv",
+      "group_id": "chirp_06",
+      "split": "test",
+      "manoeuvre": "chirp",
+      "source_kind": "software_fixture",
+      "sha256": "96ee1a5186f995b0a666867f252d889108db1bdd8fa0f967b3e3ee0720c5bd21"
+    },
+    {
+      "id": "chirp_07",
+      "path": "chirp_07.csv",
+      "group_id": "chirp_07",
+      "split": "test",
+      "manoeuvre": "chirp",
+      "source_kind": "software_fixture",
+      "sha256": "4eab15700726cbed185f70275577bf6d20c78886c409aabe0ac6f0d4620a621b"
+    },
+    {
+      "id": "random_00",
+      "path": "random_00.csv",
+      "group_id": "random_00",
+      "split": "train",
+      "manoeuvre": "random",
+      "source_kind": "software_fixture",
+      "sha256": "cb479997b8b950ca0ab93193fbbcdf2fd9525e9a3b1fef68e6f367630827b4b5"
+    },
+    {
+      "id": "random_01",
+      "path": "random_01.csv",
+      "group_id": "random_01",
+      "split": "train",
+      "manoeuvre": "random",
+      "source_kind": "software_fixture",
+      "sha256": "809bd13951f9beff7dcc46fd708d891776a01a5e70d04e62a566488653027782"
+    },
+    {
+      "id": "random_02",
+      "path": "random_02.csv",
+      "group_id": "random_02",
+      "split": "train",
+      "manoeuvre": "random",
+      "source_kind": "software_fixture",
+      "sha256": "df182b0deed8baa6ad3d0bafad0c33017e0e7392eb6fc0b317b8df4cc34643d2"
+    },
+    {
+      "id": "random_03",
+      "path": "random_03.csv",
+      "group_id": "random_03",
+      "split": "train",
+      "manoeuvre": "random",
+      "source_kind": "software_fixture",
+      "sha256": "e5328cd25f8fa33e3cfd8b5fd614242db441aeeae9a8ecc496b625ffdde7d6a7"
+    },
+    {
+      "id": "random_04",
+      "path": "random_04.csv",
+      "group_id": "random_04",
+      "split": "validation",
+      "manoeuvre": "random",
+      "source_kind": "software_fixture",
+      "sha256": "3d3f693952f0bc23a42d8ba7d6b8a64d09b5a38b441c15569e3e8110419c33bd"
+    },
+    {
+      "id": "random_05",
+      "path": "random_05.csv",
+      "group_id": "random_05",
+      "split": "validation",
+      "manoeuvre": "random",
+      "source_kind": "software_fixture",
+      "sha256": "4068e7591d5e9e35f0d54d817806ac7993d5c711930dd0e65be738718f911c19"
+    },
+    {
+      "id": "random_06",
+      "path": "random_06.csv",
+      "group_id": "random_06",
+      "split": "test",
+      "manoeuvre": "random",
+      "source_kind": "software_fixture",
+      "sha256": "2b89d4c58df484b162e416da531199e18cb49719fd75b34f00cc65dc88a48f64"
+    },
+    {
+      "id": "random_07",
+      "path": "random_07.csv",
+      "group_id": "random_07",
+      "split": "test",
+      "manoeuvre": "random",
+      "source_kind": "software_fixture",
+      "sha256": "03e5befe131cea84c50354558919a74e343d6601abf492025726ecea517b400a"
+    },
+    {
+      "id": "gentle_00",
+      "path": "gentle_00.csv",
+      "group_id": "gentle_00",
+      "split": "train",
+      "manoeuvre": "gentle",
+      "source_kind": "software_fixture",
+      "sha256": "697f63479d27d0dbe6ba8a975856d456d8f2baeed8a97a5c3201ef3666cf1bcd"
+    },
+    {
+      "id": "gentle_01",
+      "path": "gentle_01.csv",
+      "group_id": "gentle_01",
+      "split": "train",
+      "manoeuvre": "gentle",
+      "source_kind": "software_fixture",
+      "sha256": "dbb51b2355f511a178c6bac2a77f659a3f8d0b26320f95648da21c00577a611d"
+    },
+    {
+      "id": "gentle_02",
+      "path": "gentle_02.csv",
+      "group_id": "gentle_02",
+      "split": "train",
+      "manoeuvre": "gentle",
+      "source_kind": "software_fixture",
+      "sha256": "90cdf72a927ee487fea7267e2731d2a57d254bd66cc7b13777041a9a801c2ab9"
+    },
+    {
+      "id": "gentle_03",
+      "path": "gentle_03.csv",
+      "group_id": "gentle_03",
+      "split": "train",
+      "manoeuvre": "gentle",
+      "source_kind": "software_fixture",
+      "sha256": "13d0363947effd56aa6a3240cfde320cd734d293e31e0d29bc3bc0ecd4050469"
+    },
+    {
+      "id": "gentle_04",
+      "path": "gentle_04.csv",
+      "group_id": "gentle_04",
+      "split": "validation",
+      "manoeuvre": "gentle",
+      "source_kind": "software_fixture",
+      "sha256": "de296cdc7636ab66d9d22690ba276b51072eccd45a6bba8ad81d986698dbcad0"
+    },
+    {
+      "id": "gentle_05",
+      "path": "gentle_05.csv",
+      "group_id": "gentle_05",
+      "split": "validation",
+      "manoeuvre": "gentle",
+      "source_kind": "software_fixture",
+      "sha256": "cf13d3e2df4d40ced0dac7752ffea10ca2429ca38a2f7ed6c7672139d4e9e546"
+    },
+    {
+      "id": "gentle_06",
+      "path": "gentle_06.csv",
+      "group_id": "gentle_06",
+      "split": "test",
+      "manoeuvre": "gentle",
+      "source_kind": "software_fixture",
+      "sha256": "a22b53aff32f1aa139d5beb4b8cc1794a7f8036369b3a50366cf09f44f89df90"
+    },
+    {
+      "id": "gentle_07",
+      "path": "gentle_07.csv",
+      "group_id": "gentle_07",
+      "split": "test",
+      "manoeuvre": "gentle",
+      "source_kind": "software_fixture",
+      "sha256": "cc8afb961aac320bdf95868caa63665c6146c9accde8a595586d21ae94304c5b"
+    }
+  ]
+}

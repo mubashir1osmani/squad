@@ -1,0 +1,26 @@
+{
+  "experiment": "Synthetic multi-manoeuvre body-rate forecast. The held-out flights are scored once after this configuration is frozen.",
+  "dataset": "nn/fixtures/rate-benchmark-v1/dataset.json",
+  "window": {
+    "sample_period_us": 10000,
+    "interval_tolerance_us": 0,
+    "history_steps": 8,
+    "horizon_steps": 5,
+    "horizon_tolerance_us": 0,
+    "max_motor_age_us": 15000,
+    "max_gyro_age_us": 15000
+  },
+  "training": {
+    "seed": 7,
+    "hidden_units": [24, 16],
+    "epochs": 40,
+    "patience": 8,
+    "batch_size": 128,
+    "learning_rate": 0.003,
+    "ridge_penalty": 0.1
+  },
+  "target_scaling": "shared_zero_center",
+  "clear_improvement": 0.02,
+  "selection": "Fit the ridge map on the training windows only. Train the ReLU head on the training residual and keep the epoch with the lowest validation MAE in rad/s, including epoch 0 (pure ridge). Do not read the test flights while doing this.",
+  "reporting_rule": "A comparison is a clear win only when MAE is more than 2% lower. Smaller differences are ties. This rule was fixed from validation seed scatter, before the held-out test."
+}

@@ -82,4 +82,6 @@ Commands refuse to overwrite existing experiments. `inspect` exports the inline 
 
 ## Next experiment
 
+A later software-only benchmark, [RATE_BENCHMARK.md](RATE_BENCHMARK.md), holds out whole synthetic flights and does beat persistence and ridge on that fixture's pooled test MAE. It does not change the table above: this IDSIA network still loses to persistence on the reserved random recordings, and the synthetic plant is not those recordings.
+
 The random-flight test is now exposed and cannot remain an untouched test for future tuning. The early validation optimum and poor cross-family accuracy suggest investigating training coverage and timing before increasing network size; they do not by themselves identify the cause. Use more varied development manoeuvres, establish acquisition timestamps/applied-actuator semantics, and reserve genuinely new flights for the next final evaluation. Aircraft-specific data and held-out testing are required before transfer to our quadcopter. Additional dataset downloads require agreement on source and size.

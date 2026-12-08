@@ -133,3 +133,26 @@ Source-only evidence is in `build/neural-source-only-check.log` and
 `build/neural-source-only-pl7wk7wi/`. The Node dashboard runtime regression also
 passed. Data, weights, generated results, virtual environments and build outputs
 remain excluded from Git.
+
+## Held-out rate benchmark — 2026-11-29
+
+The committed fixture `nn/fixtures/rate-benchmark-v1` and
+`python -m nn rate-train` / `rate-evaluate` are the reproducible body-rate
+comparison. Training does not read the test flights. The scored model has 1,990
+parameters. On 3,104 held-out windows its pooled MAE is 0.016999 rad/s, versus
+0.018503 for ridge and 0.072647 for persistence. Random manoeuvres stay inside
+the 2% tie band against ridge. The protocol and table are in
+`nn/RATE_BENCHMARK.md`. This is a software fixture, not an IDSIA or airframe result.
+
+`KERAS_BACKEND=torch python -m unittest discover -s nn/tests -v` was run on this
+Linux host with Python 3.12.3, NumPy 2.5.5, pandas 2.3.3, h5py 3.16.0, Keras
+3.15.1 and Torch 2.15.0+cpu. 47 tests passed and 1 was skipped (the optional
+saved-IDSIA regression; those files are not in the checkout) in about 10
+seconds. The same held-out metrics were reproduced with Torch 2.15.0+cu132.
+hls4ml, FPGA execution, PX4 SITL, and a new IDSIA training run were not
+performed.
+
+`python3 scripts/check.py --gamepad` was also run on this host with Rust 1.98.1.
+It passed and still reports the documented `image_noise` limitation (2 of 6
+valid motions). That command does not train the rate benchmark; the neural unit
+run above does.

@@ -2,6 +2,8 @@
 
 Updated 2026-11-11. No new datasets, pretrained weights, vendor tools or packages were downloaded for this work. Research retrieved only web documentation and bounded GitHub file-list metadata. Existing approved HDF5 files were read through the numeric-only adapter; bundled dataset code was not executed.
 
+These scores are development cross-validation on recordings that had already been exposed, including the original test flights. They are not a held-out test. The reproducible held-out comparison is the software fixture in [RATE_BENCHMARK.md](RATE_BENCHMARK.md). That fixture does not replace the IDSIA numbers below.
+
 ## What changed
 
 The original frozen IDSIA experiment trained only on square manoeuvres. This comparison trains on square, chirp and random recordings, while keeping whole recordings separate for training, epoch selection and scoring. There are still only **13 distinct recordings from one aircraft/date**. Reusing more of those recordings for development does not create new real-flight data.
